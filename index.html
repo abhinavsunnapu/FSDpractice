@@ -1,167 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Calculator</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
-
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:#1e1e2f;
-}
-
-.calculator{
-    background:#2b2d42;
-    padding:20px;
-    border-radius:20px;
-    width:320px;
-    box-shadow:0 10px 30px rgba(0,0,0,0.4);
-}
-
-#display{
-    width:100%;
-    height:70px;
-    border:none;
-    border-radius:12px;
-    margin-bottom:20px;
-    padding:10px;
-    font-size:2rem;
-    text-align:right;
-    background:#edf2f4;
-    color:#111;
-}
-
-.buttons{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-}
-
-button{
-    height:65px;
-    border:none;
-    border-radius:12px;
-    font-size:1.3rem;
-    cursor:pointer;
-    transition:0.2s;
-}
-
-button:hover{
-    transform:scale(1.05);
-}
-
-.number{
-    background:#8d99ae;
-    color:white;
-}
-
-.operator{
-    background:#ef233c;
-    color:white;
-}
-
-.equal{
-    background:#06d6a0;
-    color:white;
-    grid-column:span 2;
-}
-
-.clear{
-    background:#ffb703;
-    color:black;
-}
-
-.delete{
-    background:#118ab2;
-    color:white;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-<div class="calculator">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">📦 ProManage</div>
+            <ul class="nav-links">
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<input type="text" id="display" readonly>
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Manage Your Inventory with Ease</h1>
+            <p>A modern, centralized dashboard for tracking and updating your product catalog.</p>
+            <button class="btn-primary" id="hero-btn">Add New Product</button>
+        </div>
+    </header>
 
-<div class="buttons">
+    <main class="container">
+        <h2 class="section-title">Current Inventory</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="card-image placeholder-1"></div>
+                <div class="card-content">
+                    <h3>Wireless Headphones</h3>
+                    <p>Noise-cancelling over-ear headphones with 30-hour battery life.</p>
+                    <button class="btn-secondary btn-action">View Details</button>
+                </div>
+            </div>
 
-<button class="clear" onclick="clearDisplay()">AC</button>
-<button class="delete" onclick="deleteLast()">DEL</button>
-<button class="operator" onclick="appendOperator('/')">÷</button>
-<button class="operator" onclick="appendOperator('*')">×</button>
+            <div class="product-card">
+                <div class="card-image placeholder-2"></div>
+                <div class="card-content">
+                    <h3>Mechanical Keyboard</h3>
+                    <p>RGB backlit keyboard with tactile blue switches for typing and gaming.</p>
+                    <button class="btn-secondary btn-action">View Details</button>
+                </div>
+            </div>
 
-<button class="number" onclick="appendNumber('7')">7</button>
-<button class="number" onclick="appendNumber('8')">8</button>
-<button class="number" onclick="appendNumber('9')">9</button>
-<button class="operator" onclick="appendOperator('-')">-</button>
+            <div class="product-card">
+                <div class="card-image placeholder-3"></div>
+                <div class="card-content">
+                    <h3>4K Ultra Monitor</h3>
+                    <p>27-inch frameless monitor with vivid colors and eye-care technology.</p>
+                    <button class="btn-secondary btn-action">View Details</button>
+                </div>
+            </div>
+        </div>
+    </main>
 
-<button class="number" onclick="appendNumber('4')">4</button>
-<button class="number" onclick="appendNumber('5')">5</button>
-<button class="number" onclick="appendNumber('6')">6</button>
-<button class="operator" onclick="appendOperator('+')">+</button>
+    <footer>
+        <p>&copy; 2026 ProManage Systems. All rights reserved.</p>
+    </footer>
 
-<button class="number" onclick="appendNumber('1')">1</button>
-<button class="number" onclick="appendNumber('2')">2</button>
-<button class="number" onclick="appendNumber('3')">3</button>
-<button class="number" onclick="appendNumber('.')">.</button>
-
-<button class="number" style="grid-column:span 2;" onclick="appendNumber('0')">0</button>
-<button class="equal" onclick="calculate()">=</button>
-
-</div>
-</div>
-
-<script>
-
-let display = document.getElementById("display");
-let expression = "";
-
-function appendNumber(num){
-    expression += num;
-    display.value = expression;
-}
-
-function appendOperator(op){
-    if(expression !== ""){
-        expression += op;
-        display.value = expression;
-    }
-}
-
-function clearDisplay(){
-    expression = "";
-    display.value = "";
-}
-
-function deleteLast(){
-    expression = expression.slice(0,-1);
-    display.value = expression;
-}
-
-function calculate(){
-    try{
-        expression = eval(expression).toString();
-        display.value = expression;
-    }
-    catch{
-        display.value = "Error";
-        expression = "";
-    }
-}
-
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>
